@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Improving Climate-Responsive Building Design with Tuned Surrogate Models Under Future Climate Scenarios: code and data"
+type: software
+license: MIT
+authors:
+  - family-names: "García Kerdan"
+    given-names: "Iván"
+    affiliation: "Tecnologico de Monterrey, School of Engineering and Sciences, Mexico City, Mexico"
+  - family-names: "Rodríguez Palmeros"
+    given-names: "Iván"
+  - family-names: "Barceinas Xicoténcatl"
+    given-names: "Zuribeth"
+  - family-names: "Pérez Pastrana"
+    given-names: "Lydia Elena"
+  - family-names: "Reyes De Luna"
+    given-names: "Eduardo Francisco"
+  - family-names: "Sandoval Reyes"
+    given-names: "Mexitli"
+keywords: [EnergyPlus, surrogate model, neural network, NSGA-II, climate change, building design, Mexico]
