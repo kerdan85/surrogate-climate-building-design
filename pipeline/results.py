@@ -61,16 +61,17 @@ for mode in ['mech','nv']:
     d=df[df['mode']==mode].reset_index(drop=True);te=d.idx.isin(tid).values;tr=~te;XX=X(d,cl);YY=Yt(d,mode);A=Yi(YY[te],mode);hp=SM[mode]['hp']
     ref=dict(hidden=[64,64],alpha=1e-3,lr=1e-3,activation='relu',batch=128)
     P=Yi(np.mean([mk(**ref,seed=s).fit(XX[tr],YY[tr]).predict(XX[te]) for s in range(5)],0),mode);i=0 if mode=='mech' else 0
-    R['ref'][mode]={n:metr(A[:,j],P[:,j]) for j,n in enumerate(['cool_load','discomfort'] if mode=='mech' else ['discomfort','disc_hot'])}
+    R['ref'][mode]={n:metr(A[:,j],P[:,j]) for j,n in (((0,'cool_load'),(3,'E_ch')) if mode=='mech' else ((0,'discomfort'),(1,'disc_hot')))}
     ids=np.array(sorted(set(d.idx[tr])));R['lc'][mode]={}
     for fr in (.25,.5,.75,1.):
         sub=rng.choice(ids,int(round(fr*len(ids))),replace=False);ss=d.idx.isin(sub).values
         P=Yi(np.mean([mk(**hp,seed=s).fit(XX[ss],YY[ss]).predict(XX[te]) for s in range(3)],0),mode)
-        R['lc'][mode][str(fr)]=dict(n_designs=len(sub),n_sims=int(ss.sum()),**{n:metr(A[:,j],P[:,j])['cvrmse'] for j,n in enumerate(['cool_load','discomfort'] if mode=='mech' else ['discomfort','disc_hot'])})
+        R['lc'][mode][str(fr)]=dict(n_designs=len(sub),n_sims=int(ss.sum()),**{n:metr(A[:,j],P[:,j])['cvrmse'] for j,n in (((0,'cool_load'),(3,'E_ch')) if mode=='mech' else ((0,'discomfort'),(1,'disc_hot')))})
     print(mode,R['ref'][mode],R['lc'][mode],flush=True)
 d=pd.read_csv('work/epw/deltas.csv');R['deltas']=d[['city','sc','year','dT','meanT','maxT']].to_dict('records')
 json.dump(R,open('work/results.json','w'),indent=1,default=float)
-A_=pd.read_csv('work/decision.csv');A_['model']=A_.lab;A_['seed']='1';B_=pd.read_csv('work/decision_seeds.csv');Z_=pd.concat([A_,B_]);Z_['clim']=Z_.sc+'_'+Z_.year.astype(str);Z_['br']=Z_.discomfort>LIMIT;Z_['ex']=(Z_.discomfort-LIMIT).clip(lower=0);Z_.to_csv('work/decision_all.csv',index=False)
+# superseded in R1 by decision_fair.py and decision_stats.py
+# A_=pd.read_csv('work/decision.csv');A_['model']=A_.lab;A_['seed']='1';B_=pd.read_csv('work/decision_seeds.csv');Z_=pd.concat([A_,B_]);Z_['clim']=Z_.sc+'_'+Z_.year.astype(str);Z_['br']=Z_.discomfort>LIMIT;Z_['ex']=(Z_.discomfort-LIMIT).clip(lower=0);Z_.to_csv('work/decision_all.csv',index=False)
 # added checks: comfort-limit and HVAC-cost sensitivity, climate descriptors
 R=json.load(open('work/results.json'));x=pd.read_csv('work/cross_econ.csv')
 off=x[x.design.isin(CL)&(x.design!=x.clim)]

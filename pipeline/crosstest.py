@@ -8,8 +8,8 @@ CLS=[('current',2022)]+[(s,y) for s in ['ssp126','ssp245','ssp370','ssp585'] for
 def ep(c,sc,y): return f'{S}/work/epw/base/{c}.epw' if sc=='current' else f'{S}/work/epw/future/{c}_{sc}_{y}.epw'
 def job(a):
     c,lab,d,sc,y,cal=a
-    p=dict(model.BASE,**cal);p.update(d);r=model.run(p,ep(c,sc,y))
-    return [c,lab,sc,y,d['wwr'],d['setpoint'],d['wall'],d['lpd'],d['orient'],d['ach'],d['glazing'],d['hvac'],r['cool_load'],r['light'],r['equip'],r['discomfort'],r['disc_hot']]
+    p=dict(model.BASE,**cal);p.update(d);r=model.record(model.run(p,ep(c,sc,y)),d['hvac'])
+    return [c,lab,sc,y,d['wwr'],d['setpoint'],d['wall'],d['lpd'],d['orient'],d['ach'],d['glazing'],d['hvac']]+[r[k] for k in model.REC]
 if __name__=='__main__':
     o=json.load(open(S+'/work/opt_verified.json'));J=[]
     for c,v in o.items():
@@ -18,13 +18,13 @@ if __name__=='__main__':
             for sc,y in CLS: J.append((c,lab,d,sc,y,CAL))
     print(len(J),flush=True)
     with mp.Pool(2) as P,open(S+'/work/cross.csv','w',newline='') as f:
-        w=csv.writer(f);w.writerow('city,design,sc,year,wwr,setpoint,wall,lpd,orient,ach,glazing,hvac,cool_load,light,equip,discomfort,disc_hot'.split(','))
+        w=csv.writer(f);w.writerow('city,design,sc,year,wwr,setpoint,wall,lpd,orient,ach,glazing,hvac'.split(',')+model.REC)
         for r in P.imap_unordered(job,J,chunksize=2): w.writerow(r);f.flush()
-    c=json.load(open(S+'/work/calib.json'));K=c['keys'];J=[]
+    c=json.load(open(S+'/work/calib2.json'));K=c['keys'];J=[]
     for i,rr in enumerate(c['results'][:5]):
-        cal=dict(zip(K,rr[0]));d=dict(AS,lpd=cal['lpd'],ach=cal['ach'])
+        cal=dict(c['fixed'],**dict(zip(K,rr[0])));d=dict(AS,lpd=cal.get('lpd',AS['lpd']),ach=cal.get('ach',AS['ach']))
         for sc,y in CLS: J.append(('CDMX',f'cal{i}',d,sc,y,cal))
     with mp.Pool(2) as P,open(S+'/work/calens.csv','w',newline='') as f:
-        w=csv.writer(f);w.writerow('city,design,sc,year,wwr,setpoint,wall,lpd,orient,ach,glazing,hvac,cool_load,light,equip,discomfort,disc_hot'.split(','))
+        w=csv.writer(f);w.writerow('city,design,sc,year,wwr,setpoint,wall,lpd,orient,ach,glazing,hvac'.split(',')+model.REC)
         for r in P.imap_unordered(job,J): w.writerow(r);f.flush()
     print('DONE')

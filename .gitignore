@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+ep/
+atlas/
+runs/
+*.epw
+work/models.pkl
+.DS_Store

@@ -4,7 +4,7 @@ import econ
 from optimise import decode,pred,objectives,KL,EQ,LIMIT
 pd.set_option('display.width',220,'display.max_columns',30,'display.max_rows',200)
 x=pd.read_csv('work/cross.csv');x['clim']=x.sc+'_'+x.year.astype(str)
-x['E']=[econ.elec(c,l,e,h) for c,l,e,h in zip(x.cool_load,x.light,x.equip,x.hvac)]
+x['E']=[econ.elec(econ.plant_el(h,a,g,f),l,e) for h,a,g,f,l,e in zip(x.hvac,x.E_ch,x.E_gs,x.E_fan,x.light,x.equip)]
 x['cx']=[econ.capex(a,b,c,h,l) for a,b,c,h,l in zip(x.wwr,x.wall,x.glazing,x.hvac,x.lpd)]
 x['emb']=[econ.embodied(a,b,c) for a,b,c in zip(x.wwr,x.wall,x.glazing)]
 x['lcc']=[econ.lcc(c,E,h) for c,E,h in zip(x.cx,x.E,x.hvac)];x['co2']=econ.lcca(x.emb,x.E)
@@ -16,7 +16,7 @@ for c,v in o.items():
     D=decode(np.array(v['selected']+[v['robust']]));labs=v['clims']+['robust']
     for i,l in enumerate(labs):
         for cl in v['clims']:
-            sc,y=cl.split('_');y=int(y);cool,dis,li=pred(D.iloc[[i]],(c,sc,y))
+            sc,y=cl.split('_');y=int(y);_,dis,li=pred(D.iloc[[i]],(c,sc,y));cool=pred.cool
             t=x[(x.city==c)&(x.design==l)&(x.clim==cl)].iloc[0]
             rows.append(dict(city=c,design=l,clim=cl,hvac=t.hvac,cool_p=cool[0],cool_t=t.cool_load,dis_p=dis[0],dis_t=t.discomfort,light_p=li[0],light_t=t.light))
 v=pd.DataFrame(rows);v.to_csv('work/val_optima.csv',index=False)

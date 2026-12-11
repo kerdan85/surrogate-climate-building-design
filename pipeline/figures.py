@@ -19,10 +19,7 @@ for ax,y in zip(axs,(2050,2080)):
         g=d[(d.city==c)&(d.year==y)].set_index('sc').loc[SC];ax.bar(np.arange(4)+(j-1.5)*.2,g.dT,.18,color=CO[c],label=N[c])
     ax.set_xticks(range(4),[SL[s] for s in SC]);ax.set_title(str(y));ax.yaxis.grid(True,**grid);ax.set_axisbelow(True)
 axs[0].set_ylabel('Annual mean warming applied (°C)');axs[0].legend(ncol=1,loc='upper left');fig.savefig(F+'fig2_climate.pdf');plt.close()
-# calibration
-c=json.load(open('work/calib.json'));m=np.array(c['measured']);ss=np.array([r[1] for r in c['results'][:5]])
-fig,ax=plt.subplots(figsize=(5.2,2.5));mo=np.arange(12);ax.fill_between(mo,ss.min(0),ss.max(0),color='#b7d3f6',lw=0,label='Five best parameter sets');ax.plot(mo,ss[0],color='#2a78d6',lw=2,label='Simulated (best set)');ax.plot(mo,m,color='#0b0b0b',lw=0,marker='o',ms=5,label='Monthly billed electricity')
-ax.set_xticks(mo,list('JFMAMJJASOND'));ax.set_ylabel('Electricity (MWh/month)');ax.set_ylim(0,58);ax.yaxis.grid(True,**grid);ax.legend(loc='lower left',ncol=1);fig.savefig(F+'fig3_calibration.pdf');plt.close()
+# calibration figure: see figures_r1.py
 # as-built trajectories
 fig,axs=plt.subplots(1,2,figsize=(7.2,2.5),sharey=True);E=R['ensemble']
 for ax,y in zip(axs,(2050,2080)):
@@ -41,7 +38,7 @@ SM=R['surrogate']
 for mode in ['mech','nv']:
     dd=df[(df['mode']==mode)&df.idx.isin(tid)];XX=X(dd,cl);A=Yi(Yt(dd,mode),mode);P=Yi(np.mean([m.predict(XX) for m in M[mode]['ens']],0),mode)
     if mode=='mech':
-        parity(axs[0],A[:,0]/1e3,P[:,0]/1e3,'Cooling, mechanical','(MWh)',f"CVRMSE {SM[mode]['hold_out']['cool_load']['cvrmse']:.1f}%");parity(axs[1],A[:,1],P[:,1],'Thermal disc., mechanical','(h)',f"CVRMSE {SM[mode]['hold_out']['discomfort']['cvrmse']:.0f}%")
+        parity(axs[0],A[:,0]/1e3,P[:,0]/1e3,'Cooling, mechanical','(MWh)',f"CVRMSE {SM[mode]['hold_out']['cool_load']['cvrmse']:.1f}%");parity(axs[1],A[:,3]/1e3,P[:,3]/1e3,'Chiller-plant electricity','(MWh)',f"CVRMSE {SM[mode]['hold_out']['E_ch']['cvrmse']:.1f}%")
     else: parity(axs[2],A[:,0],P[:,0],'Thermal disc., nat. vent.','(h)',f"CVRMSE {SM[mode]['hold_out']['discomfort']['cvrmse']:.1f}%")
 for mode,col,l in (('mech','#2a78d6','Mechanical'),('nv','#eb6834','Natural vent.')):
     h=pd.read_csv(f'work/hpo_{mode}.csv');axs[3].plot(np.arange(1,len(h)+1),h.value.cummin(),color=col,lw=2,label=l)
@@ -58,16 +55,16 @@ for ax,cc in zip(axs,CITIES):
 axs[0].set_ylabel('Life-cycle carbon (kt CO$_2$e)');fig.tight_layout(rect=(0,.09,1,1));h,l=axs[0].get_legend_handles_labels();fig.legend(h,l,ncol=4,loc='lower center',markerscale=1.3);fig.savefig(F+'fig6_pareto.pdf');plt.close()
 # matrix
 cm=LinearSegmentedColormap.from_list('d',['#1c5cab','#86b6ef','#f0efec','#f2a98c','#b83c10'])
-fig,axs=plt.subplots(2,2,figsize=(7.4,6.2))
+fig,ax0=plt.subplots(figsize=(5.6,3.6));axs=np.array([ax0])
 ord_=['asbuilt']+CLS+['robust'];yl=['As built','Base opt.']+[f'{SL[s]} {y}' for y in (2050,2080) for s in SC]+['Robust']
-for ax,cc in zip(axs.flat,CITIES):
+for ax,cc in zip(axs.flat,['CDMX']):
     p=x[x.city==cc].pivot(index='design',columns='clim',values='discomfort').loc[ord_,CLS].values
     ax.imshow(p,cmap=cm,norm=TwoSlopeNorm(vcenter=195,vmin=0,vmax=720),aspect='auto')
     for i in range(p.shape[0]):
         for j in range(p.shape[1]):
             ax.text(j,i,f'{p[i,j]:.0f}',ha='center',va='center',fontsize=6.3,color='#fff' if p[i,j]>450 or p[i,j]<30 else '#0b0b0b',fontweight='bold' if p[i,j]>195 else 'normal')
     for k in range(9): ax.add_patch(plt.Rectangle((k-.5,k+.5),1,1,fill=False,ec='#0b0b0b',lw=1))
-    ax.set_xticks(range(9),CLL,fontsize=6.3);ax.set_yticks(range(11),yl,fontsize=6.3);ax.set_title(N[cc]);ax.tick_params(length=0)
+    ax.set_xticks(range(9),CLL,fontsize=6.3);ax.set_yticks(range(11),yl,fontsize=6.3);ax.set_title(N[cc]+' (designed for rows, simulated in columns)');ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
 fig.tight_layout();fig.savefig(F+'fig7_matrix.pdf');plt.close()
 # Sobol
@@ -102,34 +99,7 @@ A=R['asbuilt'];open(T+'asbuilt.tex','w').write('\n'.join(N[c]+f" & {A[c]['curren
 Sn=R['sens'];lab=dict(base='Base case',ef51='Grid factor 0.51',ef20='Grid factor 0.20',t06='Tariff USD 0.06',t24='Tariff USD 0.24',r03='Discount 3\\%',r08='Discount 8\\%')
 open(T+'sens.tex','w').write('\n'.join(lab[n]+' & '+' & '.join(f"{Sn[c][n][dz]['lcc']:.1f} / {Sn[c][n][dz]['co2']:.1f}" for c in ('GDL','HMO') for dz in ('asbuilt','current_2022','robust'))+' \\\\' for n in lab)+'\n')
 print('ok')
-# surrogate comparison figure and tables
-cmp=pd.read_csv('work/compare.csv');J=pd.read_csv('work/decision_all.csv');_r=pd.read_csv('work/decision_ref.csv');_r['clim']=_r.sc+'_'+_r.year.astype(str);_r['br']=_r.discomfort>195;_r['ex']=(_r.discomfort-195).clip(lower=0);J=pd.concat([J,_r],ignore_index=True);tm=json.load(open('work/compare.json'))['times']
-ORD=['general','city','gp','gbm','rf','quadratic','linear'];ML=dict(general='General MLP',city='City MLP',gp='Gaussian process',gbm='Gradient boosting',rf='Random forest',quadratic='Quadratic',linear='Linear')
-def gv(mode,out,test,col,m):
-    q=cmp[(cmp['mode']==mode)&(cmp.output==out)&(cmp.test==test)&(cmp.city=='all')&(cmp.model==m)];return q[col].iloc[0]
-fig,axs=plt.subplots(1,3,figsize=(7.4,2.5),gridspec_kw=dict(width_ratios=[1,1,1]))
-for ax,(mode,out,t) in zip(axs[:2],(('mech','cool_load','Cooling CVRMSE (%)'),('nv','discomfort','Nat. vent. thermal disc. MAE (h)'))):
-    col='cv' if out=='cool_load' else 'mae';v=[gv(mode,out,'unseen',col,m) for m in ORD];w=[gv(mode,out,'candidates',col,m) for m in ORD];y=np.arange(len(ORD))
-    ax.barh(y-.19,v,.34,color='#2a78d6',label='Unseen sampled designs');ax.barh(y+.19,w,.34,color='#eb6834',label='Near-optimal candidates');ax.set_yticks(y,[ML[m] for m in ORD] if ax is axs[0] else ['']*len(ORD));ax.invert_yaxis();ax.set_title(t);ax.xaxis.grid(True,**grid);ax.set_axisbelow(True)
-h_,l_=axs[0].get_legend_handles_labels()
-b=J.groupby(['model','city']).br.sum().unstack().fillna(0).loc[['reference','general','city','gp']];bot=np.zeros(4);xs=np.arange(4)
-for cc in CITIES:
-    axs[2].bar(xs,b[cc].values,.6,bottom=bot,color=CO[cc],label=N[cc]);bot+=b[cc].values
-for i,t in enumerate(bot): axs[2].text(i,t+.8,f'{int(t)}',ha='center',fontsize=8)
-axs[2].set_xticks(xs,['Untuned\nMLP','Tuned\nMLP','City\nMLP','Gaussian\nprocess'],fontsize=6.5);axs[2].set_title('Selections over limit (of 108)');axs[2].legend(fontsize=6.3,loc='upper right');axs[2].set_ylim(0,92);axs[2].yaxis.grid(True,**grid);axs[2].set_axisbelow(True)
-fig.tight_layout(w_pad=.6,rect=(0,.08,1,1));fig.legend(h_,l_,ncol=2,loc='lower left',fontsize=7,bbox_to_anchor=(.12,0));fig.savefig(F+'fig9_compare.pdf');plt.close()
-RW=[]
-for m in ORD:
-    f=lambda *a:gv(*a,m)
-    q=cmp[(cmp.city=='all')&(cmp.model==m)&(cmp.test=='candidates')&(cmp.output=='discomfort')].set_index('mode')
-    tt=tm[m+'_mech']+tm[m+'_nv']+(2191 if m=='general' else 0)
-    RW.append([ML[m],f"{f('mech','cool_load','unseen','cv'):.1f}",f"{f('mech','cool_load','candidates','cv'):.1f}",f"{f('mech','cool_load','hottest','cv'):.1f}",f"{f('mech','discomfort','unseen','mae'):.0f}",f"{f('mech','discomfort','candidates','mae'):.0f}",f"{f('nv','discomfort','unseen','mae'):.0f}",f"{f('nv','discomfort','candidates','mae'):.0f}",f"{q.loc['mech','acc']*100:.0f}",f"{q.loc['nv','acc']*100:.0f}",f"{tt:.0f}" if tt>=1 else '$<$1'])
-open(T+'compare.tex','w').write('\n'.join(' & '.join(r)+' \\\\' for r in RW)+'\n')
-D=J.groupby(['model','seed']).agg(br=('br','sum'),ex=('ex','sum'),lcc=('lcc','mean'),co2=('co2','mean'),mx=('discomfort','max')).reset_index()
-Rw=[]
-for m,l in (('reference','Untuned general MLP'),('general','Tuned general MLP'),('city','Tuned city MLPs'),('gp','Gaussian process')):
-    g=D[D.model==m].sort_values('seed');a=J[J.model==m];Rw.append([l,' / '.join(str(int(i)) for i in g.br),f"{int(a.br.sum())}",f"{a.ex.sum():.0f}",f"{a.discomfort.max():.0f}",f"{a.lcc.mean()/1e6:.2f}",f"{a.co2.mean()/1e6:.2f}"])
-open(T+'decision.tex','w').write('\n'.join(' & '.join(r)+' \\\\' for r in Rw)+'\n')
+# surrogate comparison figure and tables: see figures_r1.py (equal-effort comparison)
 cd=R.get('clim_desc',{});open(T+'desc.tex','w').write('\n'.join(N[c]+f" & {cd[c]['meanT']:.1f} & {cd[c]['cdd18']:.0f} & {cd[c]['hdd18']:.0f} & {cd[c]['t05']:.1f} & {cd[c]['t95']:.1f} & {cd[c]['ghi']:.0f} & {cd[c]['tdp']:.1f} \\\\" for c in CITIES)+'\n')
 print('ok2')
 

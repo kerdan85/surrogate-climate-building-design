@@ -27,7 +27,7 @@ SimulationControl,No,No,No,No,Yes,No,1;
 Building,Biblioteca,{p['orient']},City,0.04,0.4,FullInteriorAndExterior,50,6;
 Timestep,4;
 RunPeriod,Y,1,1,,12,31,,Sunday,No,No,No,Yes,Yes;
-GlobalGeometryRules,UpperLeftCorner,Counterclockwise,World;
+GlobalGeometryRules,UpperLeftCorner,Counterclockwise,Relative,Relative,Relative;
 ScheduleTypeLimits,Any,,,Continuous;
 Material:NoMass,Rwall,MediumRough,{R:.3f},0.9,0.6,0.6;
 Material,Conc,MediumRough,0.30,1.13,2300,900,0.9,0.6,0.6;
@@ -44,8 +44,8 @@ Construction,CWin,Glz;
     def sched(n,b):
         def seg(th,f): return f"Through: {th},For: Weekdays,Until: 7:00,{b},Until: 22:00,{f:.3f},Until: 24:00,{b},For: Saturday,Until: 8:00,{b},Until: 14:00,{f*p['sat']:.3f},Until: 24:00,{b},For: AllOtherDays,Until: 24:00,{b}"
         return f"Schedule:Compact,{n},Any,{seg('1/7',p['winter'])},{seg('6/30',1.0)},{seg('8/7',p['summer'])},{seg('12/20',p.get('autumn',1.0))},{seg('12/31',p['winter'])};\n"
-    o+=[sched('Occ',0.0),sched('Lit',0.05),sched('Eqp',0.15)]
-    o.append("Schedule:Compact,Act,Any,Through: 12/31,For: AllDays,Until: 24:00,120;\nSchedule:Compact,On,Any,Through: 12/31,For: AllDays,Until: 24:00,1;\nSchedule:Compact,Htg,Any,Through: 12/31,For: AllDays,Until: 24:00,-50;\n")
+    o+=[sched('Occ',0.0),sched('Lit',0.05),sched('Eqp',p.get('ebase',0.15))]
+    o.append(f"Schedule:Compact,Act,Any,Through: 12/31,For: AllDays,Until: 24:00,120;\nSchedule:Compact,On,Any,Through: 12/31,For: AllDays,Until: 24:00,1;\nSchedule:Compact,Htg,Any,Through: 12/31,For: Weekdays,Until: 6:00,-50,Until: 22:00,{p.get('heat_sp',20.0):.1f},Until: 24:00,-50,For: Saturday,Until: 7:00,-50,Until: 14:00,{p.get('heat_sp',20.0):.1f},Until: 24:00,-50,For: AllOtherDays,Until: 24:00,-50;\n")
     o.append(f"Schedule:Compact,Clg,Any,Through: 12/31,For: Weekdays,Until: 7:00,28,Until: 22:00,{p['setpoint']:.2f},Until: 24:00,28,For: AllOtherDays,Until: 24:00,28;\nThermostatSetpoint:DualSetpoint,Dual,Htg,Clg;\nSchedule:Compact,CtlT,Any,Through: 12/31,For: AllDays,Until: 24:00,4;\n")
     o.append(f"DesignSpecification:OutdoorAir,OA,Flow/Person,{p['oa']/1000:.4f};\n")
     for n,poly,z0,z1,A in ZONES+[TECHO]:
@@ -90,13 +90,17 @@ Construction,CWin,Glz;
             o.append(f"ZoneVentilation:DesignFlowRate,{n}_V,{n},Occ,AirChanges/Hour,,,,6,Natural,0,1,1,0,0,0,21,,100,,2,,-100,,100,,40;\n")
         else:
             o.append(f"""ZoneControl:Thermostat,{n}_T,{n},CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneControl:Thermostat:OperativeTemperature,{n}_T,Constant,0.5;
 ZoneHVAC:EquipmentConnections,{n},{n}_EL,{n}_In,,{n}_Node,{n}_Ret;
 ZoneHVAC:EquipmentList,{n}_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,{n}_IL,1,1,,;
 NodeList,{n}_In,{n}_Sup;
 ZoneHVAC:IdealLoadsAirSystem,{n}_IL,,{n}_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
 """)
     if p['hvac']=='nv': pass
-    o.append("""Output:Variable,*,Zone Ideal Loads Zone Total Cooling Energy,Monthly;
+    o.append("""Output:Variable,*,Zone Ideal Loads Zone Total Cooling Energy,Hourly;
+Output:Variable,*,Zone Ideal Loads Zone Total Heating Energy,Hourly;
+Output:Variable,*,Zone Ideal Loads Supply Air Standard Density Volume Flow Rate,Hourly;
+Output:Variable,*,Site Outdoor Air Wetbulb Temperature,Hourly;
 Output:Variable,*,Zone Lights Electricity Energy,Monthly;
 Output:Variable,*,Zone Electric Equipment Electricity Energy,Monthly;
 Output:Variable,*,Zone Operative Temperature,Hourly;
@@ -118,23 +122,46 @@ def run(p,epw,keep=None):
     if keep: shutil.copytree(d,keep,dirs_exist_ok=True)
     shutil.rmtree(d);return res
 def parse(d,p):
+    import plant
     rows=list(csv.reader(open(d+'/eplusout.csv')));h=rows[0]
     T_i=[i for i,c in enumerate(h) if 'Operative Temperature' in c and 'TECHO' not in c.upper()];to=[i for i,c in enumerate(h) if 'Outdoor Air Drybulb' in c][0]
-    cool=[i for i,c in enumerate(h) if 'Ideal Loads Zone Total Cooling' in c];li=[i for i,c in enumerate(h) if 'Zone Lights Electricity' in c];ee=[i for i,c in enumerate(h) if 'Electric Equipment Electricity' in c]
-    hourly=[];monthly=[]
-    for r in rows[1:]:
-        if r[to]!='' and r[T_i[0]]!='' : hourly.append(r)
+    wb=[i for i,c in enumerate(h) if 'Outdoor Air Wetbulb' in c][0]
+    cool=[i for i,c in enumerate(h) if 'Ideal Loads Zone Total Cooling' in c];heat=[i for i,c in enumerate(h) if 'Ideal Loads Zone Total Heating' in c];fl=[i for i,c in enumerate(h) if 'Supply Air Standard Density Volume Flow' in c]
+    li=[i for i,c in enumerate(h) if 'Zone Lights Electricity' in c];ee=[i for i,c in enumerate(h) if 'Electric Equipment Electricity' in c]
+    hourly=[r for r in rows[1:] if r[to]!='' and r[T_i[0]]!='']
     mon=[r for r in rows[1:] if (r[li[0]] not in('',None))]
     def col(rs,idx): return np.array([[float(r[i]) if r[i] else 0 for i in idx] for r in rs]).sum(1)/3.6e6
-    L=col(mon,li);E=col(mon,ee);C=col(mon,cool) if cool else np.zeros(12)
-    cop=COP[p['hvac']];Ce=C/cop*(1+p['aux']) if cop else np.zeros(12)
+    L=col(mon,li);E=col(mon,ee)
+    def hcol(idx): return np.array([[float(r[i]) if r[i] else 0 for i in idx] for r in hourly]).sum(1) if idx else np.zeros(len(hourly))
+    Q=hcol(cool)/3600.0;Qh=hcol(heat)/3600.0;F=hcol(fl);Twb=np.array([float(r[wb]) for r in hourly])
     H=np.array([[float(r[i]) for i in T_i] for r in hourly]);To=np.array([float(r[to]) for r in hourly])
+    Tg=float(To.mean());pl,Pch=plant.plant(Q,Twb,Tg,F,Qh)
+    # monthly plant electricity for the system actually modelled (calibration uses the chiller plant)
+    hrs=np.cumsum([0]+[31,28,31,30,31,30,31,31,30,31,30,31])*24
+    if p['hvac']=='nv': Pm=np.zeros(len(Q))
+    elif p['hvac']=='chiller': Pm=Pch
+    else:
+        cap=max(Q.max(),1);Pm=plant.machine(Q,Tg+plant.LOOP_DT*Q/cap+plant.lifetime_drift(plant.DRIFT['base']),plant.COP_GS)+plant.AUX_GS*(Q+Qh)+Qh/plant.COPH_GS
+    Pm=Pm+(plant.SFP*F if p['hvac']!='nv' else 0)
+    Ce=np.array([Pm[hrs[i]:hrs[i+1]].sum()/1000 for i in range(12)])  # kWh
     Tm=np.convolve(np.r_[To[-720:],To],np.ones(720)/720,'valid')[1:] if len(To)>720 else To
     Tm=np.clip(Tm[:len(To)],10,33.5);lo=0.31*Tm+17.8-3.5;hi=0.31*Tm+17.8+3.5
     A=np.array([z[4] for z in ZONES]);h_=np.arange(len(To))%24;day=(np.arange(len(To))//24)%7  # Jan1=Sunday in RunPeriod
     occ=(h_>=7)&(h_<22)&(day>=1)&(day<=5)
     un=((H<lo[:,None])|(H>hi[:,None]))
-    return dict(light=L.sum(),equip=E.sum(),cool_load=C.sum(),cool_el=Ce.sum(),total=(L+E+Ce).sum(),monthly=(L+E+Ce).tolist(),discomfort=float((un[occ]*A).sum()/A.sum()),disc_hot=float(((H>hi[:,None])[occ]*A).sum()/A.sum()),n_rows=len(To),Tzone=float(H[occ].mean()))
+    def w(m): return float((m[occ]*A).sum()/A.sum())
+    return dict(light=L.sum(),equip=E.sum(),cool_load=Q.sum()/1000,heat_load=Qh.sum()/1000,q_peak=float(Q.max()),
+        E_ch=pl['E_ch'],E_fan=pl['E_fan'],E_gs=pl['E_gs_base'],E_gs0=pl['E_gs_none'],E_gs6=pl['E_gs_high'],
+        cool_el=Ce.sum(),total=L.sum()+E.sum()+Ce.sum(),monthly=(L+E+Ce).tolist(),
+        discomfort=w(un),disc_hot=w(H>hi[:,None]),disc_fix=w((H<20-TOL)|(H>26+TOL)),disc_fix_hot=w(H>26+TOL),disc_fix_raw=w((H<20)|(H>26)),**{f'disc_fix_t{x}':w((H<20-x)|(H>26+x)) for x in (0.05,0.1,0.2,0.5)},n_rows=len(To),Tzone=float(H[occ].mean()))
+TOL=0.1  # K; numerical tolerance on the fixed band (ideal loads hold the setpoint to within hundredths of a kelvin)
+def record(r,hvac):
+    """Fields stored for every run. 'discomfort' is the criterion used in the study: adaptive ASHRAE 55 band for natural
+    ventilation, EN 16798-1 Category II fixed band (20-26 C operative) for mechanically conditioned designs."""
+    mech=hvac!='nv'
+    return dict(cool_load=r['cool_load'],heat_load=r['heat_load'],light=r['light'],equip=r['equip'],E_ch=r['E_ch'],E_gs=r['E_gs'],E_gs0=r['E_gs0'],E_gs6=r['E_gs6'],E_fan=r['E_fan'],
+        discomfort=r['disc_fix'] if mech else r['discomfort'],disc_hot=r['disc_fix_hot'] if mech else r['disc_hot'],disc_adapt=r['discomfort'],Tzone=r['Tzone'])
+REC=['cool_load','heat_load','light','equip','E_ch','E_gs','E_gs0','E_gs6','E_fan','discomfort','disc_hot','disc_adapt','Tzone']
 if __name__=='__main__':
     import time,sys
     for c in ['CDMX','HMO']:

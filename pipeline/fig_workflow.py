@@ -4,17 +4,17 @@ from matplotlib.patches import Rectangle
 W,H,GX,GY,M=190,112,36,46,20
 def pos(c,r): return M+c*(W+GX),M+r*(H+GY)
 B=[('w','Weather',['36 EPW files','4 cities, 4 SSPs,','2 horizons + base'],0,0,0),
-('m','EnergyPlus model',['calibrated to','monthly billing data'],1,0,0),
-('s','Sampling',['100 Sobol designs','× 36 climates','3600 runs'],2,0,0),
+('m','EnergyPlus model',['with plant model;','calibrated to','gross demand'],1,0,0),
+('s','Sampling',['200 designs','(128 Sobol + 72 infill)','× 36 = 7200 runs'],2,0,0),
 ('t','Level 1: tuning',['TPE, 100 trials,','grouped 3-fold CV'],3,0,1),
 ('e','MLP ensemble',['5 members;','unseen-design tests'],4,0,0),
 ('n','Level 2: search',['NSGA-II, 12,000','designs per climate'],4,1,1),
 ('v','EnergyPlus check',['540 candidates;','selection per climate'],3,1,0),
-('r','Robust design',['8 candidates ×','9 climates; regret'],2,1,0),
+('r','Robust design',['regret shortlist and','direct robust search'],2,1,0),
 ('x','Cross-climate test',['all designs ×','all climates'],1,1,0),
-('o','Outputs',['Life-cycle cost, carbon,','thermal discomfort,','sensitivity tests'],0,1,0),
+('o','Outputs',['Cost, carbon and','discomfort;','uncertainty tests'],0,1,0),
 ('c','Screening',['10,240 designs','per climate; Sobol'],4,2,1),
-('d','Decision test',['4 surrogate options,','3 seeds; 432 runs'],3,2,0)]
+('d','Decision test',['5 surrogates,','equal tuning,','3 seeds'],3,2,0)]
 A=[('w','m'),('m','s'),('s','t'),('t','e'),('e','n'),('n','v'),('v','r'),('r','x'),('x','o'),('n','c'),('v','d')]
 P={b[0]:b for b in B}
 cells=[]

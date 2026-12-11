@@ -1,0 +1,26 @@
+\begin{specialtable}[H]
+\widetable
+\caption{Surrogate accuracy with equal tuning effort. Cooling and chiller-plant electricity are CVRMSE (\%) for mechanical designs; NV thermal discomfort is the mean absolute error (h) for naturally ventilated designs. ``Unseen'' is the 30 test designs and ``hottest'' the SSP5-8.5 2080 hold-out. Tuning time is the total for both modes in seconds on two cores. The models below the line are the additional configurations of the decision-level test, trained on all training designs and tested on the unseen designs only.\label{tab:compare}}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Mechanical CVRMSE (\%)} & \multicolumn{2}{c}{NV MAE (h)} & \\
+Model & Cooling & Cooling, hottest & Chiller plant & Unseen & Hottest & Tuning (s)\\
+\midrule
+Tuned general MLP & 2.6 & 4.2 & 2.4 & 42 & 69 & 1375\\
+Tuned city MLPs & 1.6 & 3.2 & 1.7 & 36 & 67 & 7101\\
+Gaussian process & 1.7 & 2.7 & 1.7 & 33 & 58 & 3059\\
+XGBoost & 11.5 & 15.2 & 9.1 & 93 & 169 & 336\\
+Untuned general MLP (2$\times$64 ReLU) & 3.6 & 4.1 & 3.1 & 76 & 132 & --\\
+Random forest & 26.9 & 27.4 & 21.7 & 141 & 219 & --\\
+Quadratic & 2.9 & 3.7 & 2.7 & 730 & 963 & --\\
+Linear & 15.5 & 15.5 & 11.8 & 175 & 286 & --\\
+\midrule
+Untuned, scikit-learn default (1$\times$100 ReLU) & 4.0 & -- & 3.3 & 80 & -- & --\\
+Untuned, 2$\times$32 ReLU & 3.2 & -- & 3.3 & 49 & -- & --\\
+Untuned, 3$\times$128 tanh & 2.6 & -- & 2.5 & 49 & -- & --\\
+Lightly tuned (10 trials) & 2.2 & -- & 2.3 & 49 & -- & 273\\
+Tuned, single network & 2.6 & -- & 2.6 & 51 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{specialtable}

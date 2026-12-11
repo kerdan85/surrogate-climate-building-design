@@ -24,15 +24,15 @@ def X(df,cl):
     c=np.array([[cl[(r.city,r.sc,r.year)][k] for k in CF] for r in df[['city','sc','year']].itertuples()])
     return np.c_[a,c].astype(float)
 def Yt(df,mode):
-    return np.c_[df.cool_load/1e6,np.sqrt(df.discomfort),df.light/1e5] if mode=='mech' else np.c_[np.sqrt(df.discomfort),np.sqrt(df.disc_hot),df.light/1e5]
+    return np.c_[df.cool_load/1e6,np.sqrt(df.discomfort),df.light/1e5,df.E_ch/1e5,df.E_gs/1e5,df.E_fan/1e5] if mode=='mech' else np.c_[np.sqrt(df.discomfort),np.sqrt(df.disc_hot),df.light/1e5]
 def Yi(y,mode):
-    y=np.array(y);return np.c_[y[:,0]*1e6,np.clip(y[:,1],0,None)**2,y[:,2]*1e5] if mode=='mech' else np.c_[np.clip(y[:,0],0,None)**2,np.clip(y[:,1],0,None)**2,y[:,2]*1e5]
+    y=np.array(y);return np.c_[y[:,0]*1e6,np.clip(y[:,1],0,None)**2,y[:,2]*1e5,y[:,3]*1e5,y[:,4]*1e5,y[:,5]*1e5] if mode=='mech' else np.c_[np.clip(y[:,0],0,None)**2,np.clip(y[:,1],0,None)**2,y[:,2]*1e5]
 def mk(hidden,alpha,lr,activation='relu',batch=200,seed=0,max_iter=3000,tol=1e-5):
     return TT(regressor=make_pipeline(StandardScaler(),MLPRegressor(hidden_layer_sizes=tuple(hidden),alpha=alpha,learning_rate_init=lr,activation=activation,batch_size=batch,max_iter=max_iter,early_stopping=False,random_state=seed,tol=tol)),transformer=StandardScaler())
 def _fold(hp,XX,YY,a,b):
     # error on standardised targets, so that no single output dominates the tuning
-    m=mk(**hp).fit(XX[a],YY[a]);sd=YY[a].std(0)
-    return float(np.sqrt((((m.predict(XX[b])-YY[b])/sd)**2).mean()))
+    m=mk(**hp).fit(XX[a],YY[a]);sd=YY[a].std(0);k=sd>1e-9  # constant outputs (e.g. zero mechanical discomfort) are left out
+    return float(np.sqrt((((m.predict(XX[b])[:,k]-YY[b][:,k])/sd[k])**2).mean()))
 def tune(XX,YY,G,n_trials=100,timeout=1800,seed=0):
     """Outer level of the nested optimisation: Bayesian (TPE) search of MLP hyperparameters, scored by 3-fold CV grouped by design."""
     import optuna;from joblib import Parallel,delayed
@@ -49,6 +49,7 @@ def tune(XX,YY,G,n_trials=100,timeout=1800,seed=0):
     b=st.best_params;hp=dict(hidden=[b['width']]*b['layers'],alpha=b['alpha'],lr=b['lr'],activation=b['activation'],batch=b['batch'])
     return hp,st
 def metr(a,p):
+    if np.abs(a).max()<1e-9: return dict(cvrmse=None,r2=None,mae=float(np.abs(a-p).mean()),bias=None,constant=True)
     return dict(cvrmse=float(np.sqrt(((a-p)**2).mean())/a.mean()*100),r2=float(1-((a-p)**2).sum()/((a-a.mean())**2).sum()),mae=float(np.abs(a-p).mean()),bias=float((p-a).mean()/a.mean()*100))
 if __name__=='__main__':
     df=pd.read_csv(S+'/work/doe.csv');cl=climate_table();pickle.dump(cl,open(S+'/work/clim.pkl','wb'))
@@ -66,7 +67,7 @@ if __name__=='__main__':
         t=time.time();ens=[mk(**g,seed=s).fit(XX[tr],YY[tr]) for s in range(5)];tt=time.time()-t
         models[mode]=dict(ens=ens,hp=g)
         P=Yi(np.mean([m.predict(XX[te]) for m in ens],0),mode);A=Yi(YY[te],mode)
-        names=['cool_load','discomfort','light'] if mode=='mech' else ['discomfort','disc_hot','light']
+        names=['cool_load','discomfort','light','E_ch','E_gs','E_fan'] if mode=='mech' else ['discomfort','disc_hot','light']
         o=dict(hp=g,hpo=dict(trials=len(st.trials),seconds=hpo_s,reference_cv=st.trials[0].value,best_cv=st.best_value),n_train=int(tr.sum()),n_test=int(te.sum()),train_s=tt,hold_out={},by_city={},extrap={},loco={},base={})
         for i,n in enumerate(names):
             o['hold_out'][n]=metr(A[:,i],P[:,i])

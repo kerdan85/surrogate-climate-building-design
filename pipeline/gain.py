@@ -5,9 +5,9 @@ L=195.;d=pd.read_csv('work/doe.csv');x=pd.read_csv('work/cross_econ.csv')
 rows=[]
 for hv,m in (('chiller','mech'),('gshp','mech'),('nv','nv')):
     q=d[d['mode']==m].copy();q['hvac']=hv
-    if m=='nv':q['cool_load']=0.
+    if m=='nv':q['cool_load']=0.;q['E_ch']=0.;q['E_gs']=0.;q['E_fan']=0.
     rows.append(q)
-s=pd.concat(rows,ignore_index=True);s['E']=[econ.elec(c,l,e,h) for c,l,e,h in zip(s.cool_load,s.light,s.equip,s.hvac)]
+s=pd.concat(rows,ignore_index=True);s['E']=[econ.elec(econ.plant_el(h,a,g,f),l,e) for h,a,g,f,l,e in zip(s.hvac,s.E_ch,s.E_gs,s.E_fan,s.light,s.equip)]
 s['lcc']=[econ.lcc(econ.capex(a,b,c,h,p),E,h) for a,b,c,h,p,E in zip(s.wwr,s.wall,s.glazing,s.hvac,s.lpd,s.E)];s['co2']=econ.lcca(np.array([econ.embodied(a,b,c) for a,b,c in zip(s.wwr,s.wall,s.glazing)]),s.E.values);s['clim']=s.sc+'_'+s.year.astype(str)
 R=[]
 for (c,k),g in s.groupby(['city','clim']):

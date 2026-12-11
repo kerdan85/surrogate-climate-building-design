@@ -1,0 +1,195 @@
+{
+ "sk_default": {
+  "mech": {
+   "hp": {
+    "hidden": [
+     100
+    ],
+    "alpha": 0.0001,
+    "lr": 0.001,
+    "activation": "relu",
+    "batch": 200,
+    "max_iter": 200,
+    "tol": 0.0001
+   },
+   "n_members": 5,
+   "note": "scikit-learn MLPRegressor defaults: one layer of 100 ReLU neurons, alpha 1e-4, learning rate 1e-3, batch 200, 200 epochs",
+   "cv": 0.18182583317861212,
+   "seconds": 3.5716395378112793,
+   "cool_cvrmse": 4.028720177583086,
+   "ech_cvrmse": 3.291366044719314
+  },
+  "nv": {
+   "hp": {
+    "hidden": [
+     100
+    ],
+    "alpha": 0.0001,
+    "lr": 0.001,
+    "activation": "relu",
+    "batch": 200,
+    "max_iter": 200,
+    "tol": 0.0001
+   },
+   "n_members": 5,
+   "note": "scikit-learn MLPRegressor defaults: one layer of 100 ReLU neurons, alpha 1e-4, learning rate 1e-3, batch 200, 200 epochs",
+   "cv": 0.2116006366229266,
+   "seconds": 1.2728533744812012,
+   "dis_mae": 80.14579521923444,
+   "dis_cvrmse": 9.000665472037381
+  }
+ },
+ "small_relu": {
+  "mech": {
+   "hp": {
+    "hidden": [
+     32,
+     32
+    ],
+    "alpha": 0.001,
+    "lr": 0.001,
+    "activation": "relu",
+    "batch": 128
+   },
+   "n_members": 5,
+   "note": "two layers of 32 ReLU neurons",
+   "cv": 0.12144675937549028,
+   "seconds": 8.16105604171753,
+   "cool_cvrmse": 3.1990046044888634,
+   "ech_cvrmse": 3.256213637244839
+  },
+  "nv": {
+   "hp": {
+    "hidden": [
+     32,
+     32
+    ],
+    "alpha": 0.001,
+    "lr": 0.001,
+    "activation": "relu",
+    "batch": 128
+   },
+   "n_members": 5,
+   "note": "two layers of 32 ReLU neurons",
+   "cv": 0.19674174033934008,
+   "seconds": 6.5853636264801025,
+   "dis_mae": 49.04260056274757,
+   "dis_cvrmse": 5.749221898038584
+  }
+ },
+ "deep_tanh": {
+  "mech": {
+   "hp": {
+    "hidden": [
+     128,
+     128,
+     128
+    ],
+    "alpha": 0.0001,
+    "lr": 0.001,
+    "activation": "tanh",
+    "batch": 64
+   },
+   "n_members": 5,
+   "note": "three layers of 128 tanh neurons",
+   "cv": 0.15256999248143824,
+   "seconds": 24.866384029388428,
+   "cool_cvrmse": 2.6459971503183635,
+   "ech_cvrmse": 2.480676235158404
+  },
+  "nv": {
+   "hp": {
+    "hidden": [
+     128,
+     128,
+     128
+    ],
+    "alpha": 0.0001,
+    "lr": 0.001,
+    "activation": "tanh",
+    "batch": 64
+   },
+   "n_members": 5,
+   "note": "three layers of 128 tanh neurons",
+   "cv": 0.11218608136093784,
+   "seconds": 19.148305892944336,
+   "dis_mae": 48.6326622273681,
+   "dis_cvrmse": 5.6290485930252165
+  }
+ },
+ "light10": {
+  "mech": {
+   "hp": {
+    "hidden": [
+     128,
+     128,
+     128
+    ],
+    "alpha": 0.025625763237199582,
+    "lr": 0.0024269631383790876,
+    "activation": "relu",
+    "batch": 32
+   },
+   "n_members": 5,
+   "note": "10 TPE trials (the reference configuration and nine sampled)",
+   "cv": 0.08697652899125274,
+   "seconds": 197.21929669380188,
+   "cool_cvrmse": 2.2246528823093152,
+   "ech_cvrmse": 2.3429832825683965
+  },
+  "nv": {
+   "hp": {
+    "hidden": [
+     256
+    ],
+    "alpha": 0.07817928805172368,
+    "lr": 0.00396567508177101,
+    "activation": "tanh",
+    "batch": 256
+   },
+   "n_members": 5,
+   "note": "10 TPE trials (the reference configuration and nine sampled)",
+   "cv": 0.06643338884310591,
+   "seconds": 75.40006136894226,
+   "dis_mae": 48.573861217766726,
+   "dis_cvrmse": 5.323554096880073
+  }
+ },
+ "tuned_single": {
+  "mech": {
+   "hp": {
+    "hidden": [
+     64,
+     64
+    ],
+    "alpha": 0.04326119383899539,
+    "lr": 0.002202572890769989,
+    "activation": "tanh",
+    "batch": 32
+   },
+   "n_members": 1,
+   "note": "tuned configuration, one network instead of a five-member ensemble",
+   "cv": 0.07898419935001993,
+   "seconds": 17.510942459106445,
+   "cool_cvrmse": 2.596362454830465,
+   "ech_cvrmse": 2.5824393882671064
+  },
+  "nv": {
+   "hp": {
+    "hidden": [
+     256
+    ],
+    "alpha": 0.06932101912870862,
+    "lr": 0.0030354006125450444,
+    "activation": "tanh",
+    "batch": 128
+   },
+   "n_members": 1,
+   "note": "tuned configuration, one network instead of a five-member ensemble",
+   "cv": 0.06449437908577295,
+   "seconds": 7.333281993865967,
+   "dis_mae": 51.34568585900316,
+   "dis_cvrmse": 5.658787368836469
+  }
+ }
+}

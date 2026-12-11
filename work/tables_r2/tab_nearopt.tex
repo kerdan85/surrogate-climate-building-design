@@ -1,0 +1,23 @@
+\begin{specialtable}[H]
+\widetable
+\caption{Errors on the pool of 2700 near-optimal candidates proposed by the five surrogates of the decision-level test and simulated in EnergyPlus (694 naturally ventilated). ``Near limit'' is within 60~h of 195~h; false feasible and false infeasible are misclassifications against the limit; $\tau$ is Kendall's rank correlation within each case; cost and carbon errors are mean absolute percentage errors. The configurations below the line are evaluated on the same pool.\label{tab:nearopt}}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{NV MAE (h)} & False & False & \multicolumn{2}{c}{$\tau$} & \multicolumn{2}{c}{Error (\%)}\\
+Model & All & Near limit & feasible & infeasible & Cost & Carbon & Cost & Carbon\\
+\midrule
+Tuned general MLP & 18 & 16 & 37 & 41 & 0.98 & 0.95 & 0.03 & 0.30\\
+Tuned city MLPs & 13 & 13 & 16 & 39 & 0.99 & 0.96 & 0.02 & 0.17\\
+Gaussian process & 14 & 13 & 21 & 46 & 0.99 & 0.96 & 0.02 & 0.21\\
+XGBoost & 39 & 37 & 31 & 194 & 0.90 & 0.64 & 0.12 & 1.30\\
+Untuned general MLP (2$\times$64 ReLU) & 28 & 27 & 31 & 117 & 0.98 & 0.90 & 0.03 & 0.37\\
+\midrule
+Untuned, scikit-learn default (1$\times$100 ReLU) & 26 & 24 & 22 & 122 & 0.96 & 0.86 & 0.07 & 0.72\\
+Untuned, 2$\times$32 ReLU & 19 & 19 & 18 & 57 & 0.98 & 0.93 & 0.03 & 0.32\\
+Untuned, 3$\times$128 tanh & 16 & 15 & 28 & 34 & 0.98 & 0.93 & 0.03 & 0.32\\
+Lightly tuned (10 trials) & 16 & 15 & 39 & 32 & 0.99 & 0.96 & 0.02 & 0.26\\
+Tuned, single network & 18 & 17 & 64 & 25 & 0.98 & 0.94 & 0.03 & 0.35\\
+\bottomrule
+\end{tabular}
+\end{specialtable}

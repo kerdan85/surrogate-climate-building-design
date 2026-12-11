@@ -1,0 +1,38 @@
+{
+  "title": "Improving Climate-Responsive Building Design with Tuned Surrogate Models Under Future Climate Scenarios: code and data",
+  "upload_type": "software",
+  "description": "Code and numerical results for the expanded Energies article based on SDEWES conference paper LA.SDEWES2026.00082: EnergyPlus model generation, future weather morphing, calibration, neural-network surrogate, NSGA-II optimisation, EnergyPlus verification and min-max-regret analysis. Version R2 adds the checks of the second revision: Saturday occupancy and zone-level comfort, a heated natural-ventilation variant, selection weights, case-level gains, convergence, weather-file documentation and further network configurations.",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "García Kerdan, Iván",
+      "affiliation": "Tecnologico de Monterrey, School of Engineering and Sciences, Mexico City, Mexico"
+    },
+    {
+      "name": "Rodríguez Palmeros, Iván"
+    },
+    {
+      "name": "Barceinas Xicoténcatl, Zuribeth"
+    },
+    {
+      "name": "Pérez Pastrana, Lydia Elena"
+    },
+    {
+      "name": "Reyes De Luna, Eduardo Francisco"
+    },
+    {
+      "name": "Sandoval-Reyes, Mexitli"
+    }
+  ],
+  "keywords": [
+    "EnergyPlus",
+    "surrogate model",
+    "neural network",
+    "NSGA-II",
+    "climate change",
+    "building design",
+    "Mexico"
+  ],
+  "version": "R2"
+}

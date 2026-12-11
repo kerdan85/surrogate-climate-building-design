@@ -1,0 +1,468 @@
+Version,25.1;
+SimulationControl,No,No,No,No,Yes,No,1;
+Building,Biblioteca,0,City,0.04,0.4,FullInteriorAndExterior,50,6;
+Timestep,4;
+RunPeriod,Y,1,1,,12,31,,Sunday,No,No,No,Yes,Yes;
+GlobalGeometryRules,UpperLeftCorner,Counterclockwise,World;
+ScheduleTypeLimits,Any,,,Continuous;
+Material:NoMass,Rwall,MediumRough,1.259,0.9,0.6,0.6;
+Material,Conc,MediumRough,0.30,1.13,2300,900,0.9,0.6,0.6;
+Material,Conc10,MediumRough,0.10,1.13,2300,900,0.9,0.6,0.6;
+Material,Ins,MediumRough,0.05,0.035,30,1400,0.9,0.6,0.6;
+Construction,CWall,Rwall;
+Construction,CSlab,Conc;
+Construction,CRoof,Ins,Conc;
+Construction,CMass,Conc10;
+WindowMaterial:SimpleGlazingSystem,Glz,1.65,0.326,0.7;
+Construction,CWin,Glz;
+Schedule:Compact,Occ,Any,Through: 1/7,For: Weekdays,Until: 7:00,0.0,Until: 22:00,0.804,Until: 24:00,0.0,For: Saturday,Until: 8:00,0.0,Until: 14:00,0.564,Until: 24:00,0.0,For: AllOtherDays,Until: 24:00,0.0,Through: 6/30,For: Weekdays,Until: 7:00,0.0,Until: 22:00,1.000,Until: 24:00,0.0,For: Saturday,Until: 8:00,0.0,Until: 14:00,0.702,Until: 24:00,0.0,For: AllOtherDays,Until: 24:00,0.0,Through: 8/7,For: Weekdays,Until: 7:00,0.0,Until: 22:00,0.740,Until: 24:00,0.0,For: Saturday,Until: 8:00,0.0,Until: 14:00,0.519,Until: 24:00,0.0,For: AllOtherDays,Until: 24:00,0.0,Through: 12/20,For: Weekdays,Until: 7:00,0.0,Until: 22:00,0.623,Until: 24:00,0.0,For: Saturday,Until: 8:00,0.0,Until: 14:00,0.437,Until: 24:00,0.0,For: AllOtherDays,Until: 24:00,0.0,Through: 12/31,For: Weekdays,Until: 7:00,0.0,Until: 22:00,0.804,Until: 24:00,0.0,For: Saturday,Until: 8:00,0.0,Until: 14:00,0.564,Until: 24:00,0.0,For: AllOtherDays,Until: 24:00,0.0;
+Schedule:Compact,Lit,Any,Through: 1/7,For: Weekdays,Until: 7:00,0.05,Until: 22:00,0.804,Until: 24:00,0.05,For: Saturday,Until: 8:00,0.05,Until: 14:00,0.564,Until: 24:00,0.05,For: AllOtherDays,Until: 24:00,0.05,Through: 6/30,For: Weekdays,Until: 7:00,0.05,Until: 22:00,1.000,Until: 24:00,0.05,For: Saturday,Until: 8:00,0.05,Until: 14:00,0.702,Until: 24:00,0.05,For: AllOtherDays,Until: 24:00,0.05,Through: 8/7,For: Weekdays,Until: 7:00,0.05,Until: 22:00,0.740,Until: 24:00,0.05,For: Saturday,Until: 8:00,0.05,Until: 14:00,0.519,Until: 24:00,0.05,For: AllOtherDays,Until: 24:00,0.05,Through: 12/20,For: Weekdays,Until: 7:00,0.05,Until: 22:00,0.623,Until: 24:00,0.05,For: Saturday,Until: 8:00,0.05,Until: 14:00,0.437,Until: 24:00,0.05,For: AllOtherDays,Until: 24:00,0.05,Through: 12/31,For: Weekdays,Until: 7:00,0.05,Until: 22:00,0.804,Until: 24:00,0.05,For: Saturday,Until: 8:00,0.05,Until: 14:00,0.564,Until: 24:00,0.05,For: AllOtherDays,Until: 24:00,0.05;
+Schedule:Compact,Eqp,Any,Through: 1/7,For: Weekdays,Until: 7:00,0.15,Until: 22:00,0.804,Until: 24:00,0.15,For: Saturday,Until: 8:00,0.15,Until: 14:00,0.564,Until: 24:00,0.15,For: AllOtherDays,Until: 24:00,0.15,Through: 6/30,For: Weekdays,Until: 7:00,0.15,Until: 22:00,1.000,Until: 24:00,0.15,For: Saturday,Until: 8:00,0.15,Until: 14:00,0.702,Until: 24:00,0.15,For: AllOtherDays,Until: 24:00,0.15,Through: 8/7,For: Weekdays,Until: 7:00,0.15,Until: 22:00,0.740,Until: 24:00,0.15,For: Saturday,Until: 8:00,0.15,Until: 14:00,0.519,Until: 24:00,0.15,For: AllOtherDays,Until: 24:00,0.15,Through: 12/20,For: Weekdays,Until: 7:00,0.15,Until: 22:00,0.623,Until: 24:00,0.15,For: Saturday,Until: 8:00,0.15,Until: 14:00,0.437,Until: 24:00,0.15,For: AllOtherDays,Until: 24:00,0.15,Through: 12/31,For: Weekdays,Until: 7:00,0.15,Until: 22:00,0.804,Until: 24:00,0.15,For: Saturday,Until: 8:00,0.15,Until: 14:00,0.564,Until: 24:00,0.15,For: AllOtherDays,Until: 24:00,0.15;
+Schedule:Compact,Act,Any,Through: 12/31,For: AllDays,Until: 24:00,120;
+Schedule:Compact,On,Any,Through: 12/31,For: AllDays,Until: 24:00,1;
+Schedule:Compact,Htg,Any,Through: 12/31,For: AllDays,Until: 24:00,-50;
+Schedule:Compact,Clg,Any,Through: 12/31,For: Weekdays,Until: 7:00,28,Until: 22:00,23.00,Until: 24:00,28,For: AllOtherDays,Until: 24:00,28;
+ThermostatSetpoint:DualSetpoint,Dual,Htg,Clg;
+Schedule:Compact,CtlT,Any,Through: 12/31,For: AllDays,Until: 24:00,4;
+DesignSpecification:OutdoorAir,OA,Flow/Person,0.0100;
+Zone,PB1,0,0,0,0,1,1,5,1759.7,351.94;
+BuildingSurface:Detailed,PB1_W0,Wall,CWall,PB1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -0.020,4.206,5.000,
+  -0.020,4.206,0.000,
+  24.980,4.206,0.000,
+  24.980,4.206,5.000;
+FenestrationSurface:Detailed,PB1_G0,Window,CWin,PB1_W0,,autocalculate,,1,4,
+  0.230,4.206,4.796,
+  0.230,4.206,0.204,
+  24.730,4.206,0.204,
+  24.730,4.206,4.796;
+BuildingSurface:Detailed,PB1_W1,Wall,CWall,PB1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  24.980,4.206,5.000,
+  24.980,4.206,0.000,
+  24.980,19.206,0.000,
+  24.980,19.206,5.000;
+FenestrationSurface:Detailed,PB1_G1,Window,CWin,PB1_W1,,autocalculate,,1,4,
+  24.980,4.356,4.796,
+  24.980,4.356,0.204,
+  24.980,19.056,0.204,
+  24.980,19.056,4.796;
+BuildingSurface:Detailed,PB1_W2,Wall,CWall,PB1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  24.980,19.206,5.000,
+  24.980,19.206,0.000,
+  -0.020,19.206,0.000,
+  -0.020,19.206,5.000;
+FenestrationSurface:Detailed,PB1_G2,Window,CWin,PB1_W2,,autocalculate,,1,4,
+  24.730,19.206,4.796,
+  24.730,19.206,0.204,
+  0.230,19.206,0.204,
+  0.230,19.206,4.796;
+BuildingSurface:Detailed,PB1_W3,Wall,CWall,PB1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -0.020,19.206,5.000,
+  -0.020,19.206,0.000,
+  -0.020,4.206,0.000,
+  -0.020,4.206,5.000;
+FenestrationSurface:Detailed,PB1_G3,Window,CWin,PB1_W3,,autocalculate,,1,4,
+  -0.020,19.056,4.796,
+  -0.020,19.056,0.204,
+  -0.020,4.356,0.204,
+  -0.020,4.356,4.796;
+BuildingSurface:Detailed,PB1_F,Floor,CSlab,PB1,,Ground,,NoSun,NoWind,autocalculate,4,
+  -0.020,19.206,0.000,
+  24.980,19.206,0.000,
+  24.980,4.206,0.000,
+  -0.020,4.206,0.000;
+BuildingSurface:Detailed,PB1_C,Ceiling,CSlab,PB1,,Adiabatic,,NoSun,NoWind,autocalculate,4,
+  -0.020,4.206,5.000,
+  24.980,4.206,5.000,
+  24.980,19.206,5.000,
+  -0.020,19.206,5.000;
+ZoneInfiltration:DesignFlowRate,PB1_I,PB1,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,PB1_R0,PB1,12.48,11.71,0.80;
+Daylighting:Controls,PB1_DL,PB1,SplitFlux,On,Continuous,0.3,0.2,,1.0,PB1_R0,0,,,PB1_R0,0.5,300;
+InternalMass,PB1_M,CMass,PB1,,351.9;
+People,PB1_P,PB1,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,PB1_L,PB1,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,PB1_E,PB1,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,PB1_T,PB1,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,PB1,PB1_EL,PB1_In,,PB1_Node,PB1_Ret;
+ZoneHVAC:EquipmentList,PB1_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,PB1_IL,1,1,,;
+NodeList,PB1_In,PB1_Sup;
+ZoneHVAC:IdealLoadsAirSystem,PB1_IL,,PB1_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,PB2,0,0,0,0,1,1,5,2157.8,431.56;
+BuildingSurface:Detailed,PB2_W0,Wall,CWall,PB2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  44.480,47.406,5.000,
+  44.480,47.406,0.000,
+  14.680,47.406,0.000,
+  14.680,47.406,5.000;
+FenestrationSurface:Detailed,PB2_G0,Window,CWin,PB2_W0,,autocalculate,,1,4,
+  44.182,47.406,4.796,
+  44.182,47.406,0.204,
+  14.978,47.406,0.204,
+  14.978,47.406,4.796;
+BuildingSurface:Detailed,PB2_W1,Wall,CWall,PB2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  14.680,47.406,5.000,
+  14.680,47.406,0.000,
+  12.913,33.014,0.000,
+  12.913,33.014,5.000;
+FenestrationSurface:Detailed,PB2_G1,Window,CWin,PB2_W1,,autocalculate,,1,4,
+  14.662,47.262,4.796,
+  14.662,47.262,0.204,
+  12.930,33.158,0.204,
+  12.930,33.158,4.796;
+BuildingSurface:Detailed,PB2_W2,Wall,CWall,PB2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  12.913,33.014,5.000,
+  12.913,33.014,0.000,
+  32.836,31.271,0.000,
+  32.836,31.271,5.000;
+FenestrationSurface:Detailed,PB2_G2,Window,CWin,PB2_W2,,autocalculate,,1,4,
+  13.112,32.997,4.796,
+  13.112,32.997,0.204,
+  32.637,31.289,0.204,
+  32.637,31.289,4.796;
+BuildingSurface:Detailed,PB2_W3,Wall,CWall,PB2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  32.836,31.271,5.000,
+  32.836,31.271,0.000,
+  44.480,35.054,0.000,
+  44.480,35.054,5.000;
+FenestrationSurface:Detailed,PB2_G3,Window,CWin,PB2_W3,,autocalculate,,1,4,
+  32.953,31.309,4.796,
+  32.953,31.309,0.204,
+  44.363,35.016,0.204,
+  44.363,35.016,4.796;
+BuildingSurface:Detailed,PB2_W4,Wall,CWall,PB2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  44.480,35.054,5.000,
+  44.480,35.054,0.000,
+  44.480,47.406,0.000,
+  44.480,47.406,5.000;
+FenestrationSurface:Detailed,PB2_G4,Window,CWin,PB2_W4,,autocalculate,,1,4,
+  44.480,35.178,4.796,
+  44.480,35.178,0.204,
+  44.480,47.283,0.204,
+  44.480,47.283,4.796;
+BuildingSurface:Detailed,PB2_F,Floor,CSlab,PB2,,Ground,,NoSun,NoWind,autocalculate,5,
+  44.480,35.054,0.000,
+  32.836,31.271,0.000,
+  12.913,33.014,0.000,
+  14.680,47.406,0.000,
+  44.480,47.406,0.000;
+BuildingSurface:Detailed,PB2_C,Ceiling,CSlab,PB2,,Adiabatic,,NoSun,NoWind,autocalculate,5,
+  44.480,47.406,5.000,
+  14.680,47.406,5.000,
+  12.913,33.014,5.000,
+  32.836,31.271,5.000,
+  44.480,35.054,5.000;
+ZoneInfiltration:DesignFlowRate,PB2_I,PB2,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,PB2_R0,PB2,29.88,38.83,0.80;
+Daylighting:Controls,PB2_DL,PB2,SplitFlux,On,Continuous,0.3,0.2,,1.0,PB2_R0,0,,,PB2_R0,0.5,300;
+InternalMass,PB2_M,CMass,PB2,,431.6;
+People,PB2_P,PB2,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,PB2_L,PB2,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,PB2_E,PB2,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,PB2_T,PB2,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,PB2,PB2_EL,PB2_In,,PB2_Node,PB2_Ret;
+ZoneHVAC:EquipmentList,PB2_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,PB2_IL,1,1,,;
+NodeList,PB2_In,PB2_Sup;
+ZoneHVAC:IdealLoadsAirSystem,PB2_IL,,PB2_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,P1,0,0,0,0,1,1,3.5,8733.1,2495.17;
+BuildingSurface:Detailed,P1_W0,Wall,CWall,P1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,8.500,
+  -3.300,0.300,5.000,
+  47.700,0.300,5.000,
+  47.700,0.300,8.500;
+FenestrationSurface:Detailed,P1_G0,Window,CWin,P1_W0,,autocalculate,,1,4,
+  -2.790,0.300,8.357,
+  -2.790,0.300,5.143,
+  47.190,0.300,5.143,
+  47.190,0.300,8.357;
+BuildingSurface:Detailed,P1_W1,Wall,CWall,P1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,0.300,8.500,
+  47.700,0.300,5.000,
+  47.700,51.300,5.000,
+  47.700,51.300,8.500;
+FenestrationSurface:Detailed,P1_G1,Window,CWin,P1_W1,,autocalculate,,1,4,
+  47.700,0.810,8.357,
+  47.700,0.810,5.143,
+  47.700,50.790,5.143,
+  47.700,50.790,8.357;
+BuildingSurface:Detailed,P1_W2,Wall,CWall,P1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,51.300,8.500,
+  47.700,51.300,5.000,
+  -3.300,51.300,5.000,
+  -3.300,51.300,8.500;
+FenestrationSurface:Detailed,P1_G2,Window,CWin,P1_W2,,autocalculate,,1,4,
+  47.190,51.300,8.357,
+  47.190,51.300,5.143,
+  -2.790,51.300,5.143,
+  -2.790,51.300,8.357;
+BuildingSurface:Detailed,P1_W3,Wall,CWall,P1,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,51.300,8.500,
+  -3.300,51.300,5.000,
+  -3.300,0.300,5.000,
+  -3.300,0.300,8.500;
+FenestrationSurface:Detailed,P1_G3,Window,CWin,P1_W3,,autocalculate,,1,4,
+  -3.300,50.790,8.357,
+  -3.300,50.790,5.143,
+  -3.300,0.810,5.143,
+  -3.300,0.810,8.357;
+BuildingSurface:Detailed,P1_F,Floor,CSlab,P1,,Outdoors,,NoSun,WindExposed,autocalculate,4,
+  -3.300,51.300,5.000,
+  47.700,51.300,5.000,
+  47.700,0.300,5.000,
+  -3.300,0.300,5.000;
+BuildingSurface:Detailed,P1_C,Ceiling,CSlab,P1,,Surface,P2_F,NoSun,NoWind,autocalculate,4,
+  -3.300,0.300,8.500,
+  47.700,0.300,8.500,
+  47.700,51.300,8.500,
+  -3.300,51.300,8.500;
+ZoneInfiltration:DesignFlowRate,P1_I,P1,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,P1_R0,P1,22.20,6.30,5.80;
+Daylighting:ReferencePoint,P1_R1,P1,22.20,45.30,5.80;
+Daylighting:ReferencePoint,P1_R2,P1,2.70,25.80,5.80;
+Daylighting:ReferencePoint,P1_R3,P1,41.70,25.80,5.80;
+Daylighting:Controls,P1_DL,P1,SplitFlux,On,Continuous,0.3,0.2,,1.0,P1_R0,0,,,P1_R0,0.1,300,P1_R1,0.1,300,P1_R2,0.1,300,P1_R3,0.1,300;
+InternalMass,P1_M,CMass,P1,,2495.2;
+People,P1_P,P1,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,P1_L,P1,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,P1_E,P1,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,P1_T,P1,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,P1,P1_EL,P1_In,,P1_Node,P1_Ret;
+ZoneHVAC:EquipmentList,P1_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,P1_IL,1,1,,;
+NodeList,P1_In,P1_Sup;
+ZoneHVAC:IdealLoadsAirSystem,P1_IL,,P1_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,P2,0,0,0,0,1,1,3.5,7388.2,2110.9;
+BuildingSurface:Detailed,P2_W0,Wall,CWall,P2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,12.000,
+  -3.300,0.300,8.500,
+  47.700,0.300,8.500,
+  47.700,0.300,12.000;
+FenestrationSurface:Detailed,P2_G0,Window,CWin,P2_W0,,autocalculate,,1,4,
+  -2.790,0.300,11.857,
+  -2.790,0.300,8.643,
+  47.190,0.300,8.643,
+  47.190,0.300,11.857;
+BuildingSurface:Detailed,P2_W1,Wall,CWall,P2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,0.300,12.000,
+  47.700,0.300,8.500,
+  47.700,51.300,8.500,
+  47.700,51.300,12.000;
+FenestrationSurface:Detailed,P2_G1,Window,CWin,P2_W1,,autocalculate,,1,4,
+  47.700,0.810,11.857,
+  47.700,0.810,8.643,
+  47.700,50.790,8.643,
+  47.700,50.790,11.857;
+BuildingSurface:Detailed,P2_W2,Wall,CWall,P2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,51.300,12.000,
+  47.700,51.300,8.500,
+  -3.300,51.300,8.500,
+  -3.300,51.300,12.000;
+FenestrationSurface:Detailed,P2_G2,Window,CWin,P2_W2,,autocalculate,,1,4,
+  47.190,51.300,11.857,
+  47.190,51.300,8.643,
+  -2.790,51.300,8.643,
+  -2.790,51.300,11.857;
+BuildingSurface:Detailed,P2_W3,Wall,CWall,P2,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,51.300,12.000,
+  -3.300,51.300,8.500,
+  -3.300,0.300,8.500,
+  -3.300,0.300,12.000;
+FenestrationSurface:Detailed,P2_G3,Window,CWin,P2_W3,,autocalculate,,1,4,
+  -3.300,50.790,11.857,
+  -3.300,50.790,8.643,
+  -3.300,0.810,8.643,
+  -3.300,0.810,11.857;
+BuildingSurface:Detailed,P2_F,Floor,CSlab,P2,,Surface,P1_C,NoSun,NoWind,autocalculate,4,
+  -3.300,51.300,8.500,
+  47.700,51.300,8.500,
+  47.700,0.300,8.500,
+  -3.300,0.300,8.500;
+BuildingSurface:Detailed,P2_C,Ceiling,CSlab,P2,,Surface,P3_F,NoSun,NoWind,autocalculate,4,
+  -3.300,0.300,12.000,
+  47.700,0.300,12.000,
+  47.700,51.300,12.000,
+  -3.300,51.300,12.000;
+ZoneInfiltration:DesignFlowRate,P2_I,P2,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,P2_R0,P2,22.20,6.30,9.30;
+Daylighting:ReferencePoint,P2_R1,P2,22.20,45.30,9.30;
+Daylighting:ReferencePoint,P2_R2,P2,2.70,25.80,9.30;
+Daylighting:ReferencePoint,P2_R3,P2,41.70,25.80,9.30;
+Daylighting:Controls,P2_DL,P2,SplitFlux,On,Continuous,0.3,0.2,,1.0,P2_R0,0,,,P2_R0,0.1,300,P2_R1,0.1,300,P2_R2,0.1,300,P2_R3,0.1,300;
+InternalMass,P2_M,CMass,P2,,2110.9;
+People,P2_P,P2,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,P2_L,P2,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,P2_E,P2,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,P2_T,P2,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,P2,P2_EL,P2_In,,P2_Node,P2_Ret;
+ZoneHVAC:EquipmentList,P2_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,P2_IL,1,1,,;
+NodeList,P2_In,P2_Sup;
+ZoneHVAC:IdealLoadsAirSystem,P2_IL,,P2_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,P3,0,0,0,0,1,1,3.5,8803.9,2515.39;
+BuildingSurface:Detailed,P3_W0,Wall,CWall,P3,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,15.500,
+  -3.300,0.300,12.000,
+  47.700,0.300,12.000,
+  47.700,0.300,15.500;
+FenestrationSurface:Detailed,P3_G0,Window,CWin,P3_W0,,autocalculate,,1,4,
+  -2.790,0.300,15.357,
+  -2.790,0.300,12.143,
+  47.190,0.300,12.143,
+  47.190,0.300,15.357;
+BuildingSurface:Detailed,P3_W1,Wall,CWall,P3,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,0.300,15.500,
+  47.700,0.300,12.000,
+  47.700,51.300,12.000,
+  47.700,51.300,15.500;
+FenestrationSurface:Detailed,P3_G1,Window,CWin,P3_W1,,autocalculate,,1,4,
+  47.700,0.810,15.357,
+  47.700,0.810,12.143,
+  47.700,50.790,12.143,
+  47.700,50.790,15.357;
+BuildingSurface:Detailed,P3_W2,Wall,CWall,P3,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,51.300,15.500,
+  47.700,51.300,12.000,
+  -3.300,51.300,12.000,
+  -3.300,51.300,15.500;
+FenestrationSurface:Detailed,P3_G2,Window,CWin,P3_W2,,autocalculate,,1,4,
+  47.190,51.300,15.357,
+  47.190,51.300,12.143,
+  -2.790,51.300,12.143,
+  -2.790,51.300,15.357;
+BuildingSurface:Detailed,P3_W3,Wall,CWall,P3,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,51.300,15.500,
+  -3.300,51.300,12.000,
+  -3.300,0.300,12.000,
+  -3.300,0.300,15.500;
+FenestrationSurface:Detailed,P3_G3,Window,CWin,P3_W3,,autocalculate,,1,4,
+  -3.300,50.790,15.357,
+  -3.300,50.790,12.143,
+  -3.300,0.810,12.143,
+  -3.300,0.810,15.357;
+BuildingSurface:Detailed,P3_F,Floor,CSlab,P3,,Surface,P2_C,NoSun,NoWind,autocalculate,4,
+  -3.300,51.300,12.000,
+  47.700,51.300,12.000,
+  47.700,0.300,12.000,
+  -3.300,0.300,12.000;
+BuildingSurface:Detailed,P3_C,Ceiling,CSlab,P3,,Surface,P4_F,NoSun,NoWind,autocalculate,4,
+  -3.300,0.300,15.500,
+  47.700,0.300,15.500,
+  47.700,51.300,15.500,
+  -3.300,51.300,15.500;
+ZoneInfiltration:DesignFlowRate,P3_I,P3,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,P3_R0,P3,22.20,6.30,12.80;
+Daylighting:ReferencePoint,P3_R1,P3,22.20,45.30,12.80;
+Daylighting:ReferencePoint,P3_R2,P3,2.70,25.80,12.80;
+Daylighting:ReferencePoint,P3_R3,P3,41.70,25.80,12.80;
+Daylighting:Controls,P3_DL,P3,SplitFlux,On,Continuous,0.3,0.2,,1.0,P3_R0,0,,,P3_R0,0.1,300,P3_R1,0.1,300,P3_R2,0.1,300,P3_R3,0.1,300;
+InternalMass,P3_M,CMass,P3,,2515.4;
+People,P3_P,P3,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,P3_L,P3,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,P3_E,P3,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,P3_T,P3,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,P3,P3_EL,P3_In,,P3_Node,P3_Ret;
+ZoneHVAC:EquipmentList,P3_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,P3_IL,1,1,,;
+NodeList,P3_In,P3_Sup;
+ZoneHVAC:IdealLoadsAirSystem,P3_IL,,P3_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,P4,0,0,0,0,1,1,3.5,7440.2,2125.76;
+BuildingSurface:Detailed,P4_W0,Wall,CWall,P4,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,19.000,
+  -3.300,0.300,15.500,
+  47.700,0.300,15.500,
+  47.700,0.300,19.000;
+FenestrationSurface:Detailed,P4_G0,Window,CWin,P4_W0,,autocalculate,,1,4,
+  -2.790,0.300,18.857,
+  -2.790,0.300,15.643,
+  47.190,0.300,15.643,
+  47.190,0.300,18.857;
+BuildingSurface:Detailed,P4_W1,Wall,CWall,P4,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,0.300,19.000,
+  47.700,0.300,15.500,
+  47.700,51.300,15.500,
+  47.700,51.300,19.000;
+FenestrationSurface:Detailed,P4_G1,Window,CWin,P4_W1,,autocalculate,,1,4,
+  47.700,0.810,18.857,
+  47.700,0.810,15.643,
+  47.700,50.790,15.643,
+  47.700,50.790,18.857;
+BuildingSurface:Detailed,P4_W2,Wall,CWall,P4,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,51.300,19.000,
+  47.700,51.300,15.500,
+  -3.300,51.300,15.500,
+  -3.300,51.300,19.000;
+FenestrationSurface:Detailed,P4_G2,Window,CWin,P4_W2,,autocalculate,,1,4,
+  47.190,51.300,18.857,
+  47.190,51.300,15.643,
+  -2.790,51.300,15.643,
+  -2.790,51.300,18.857;
+BuildingSurface:Detailed,P4_W3,Wall,CWall,P4,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,51.300,19.000,
+  -3.300,51.300,15.500,
+  -3.300,0.300,15.500,
+  -3.300,0.300,19.000;
+FenestrationSurface:Detailed,P4_G3,Window,CWin,P4_W3,,autocalculate,,1,4,
+  -3.300,50.790,18.857,
+  -3.300,50.790,15.643,
+  -3.300,0.810,15.643,
+  -3.300,0.810,18.857;
+BuildingSurface:Detailed,P4_F,Floor,CSlab,P4,,Surface,P3_C,NoSun,NoWind,autocalculate,4,
+  -3.300,51.300,15.500,
+  47.700,51.300,15.500,
+  47.700,0.300,15.500,
+  -3.300,0.300,15.500;
+BuildingSurface:Detailed,P4_C,Ceiling,CSlab,P4,,Surface,Techo_F,NoSun,NoWind,autocalculate,4,
+  -3.300,0.300,19.000,
+  47.700,0.300,19.000,
+  47.700,51.300,19.000,
+  -3.300,51.300,19.000;
+ZoneInfiltration:DesignFlowRate,P4_I,P4,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Daylighting:ReferencePoint,P4_R0,P4,22.20,6.30,16.30;
+Daylighting:ReferencePoint,P4_R1,P4,22.20,45.30,16.30;
+Daylighting:ReferencePoint,P4_R2,P4,2.70,25.80,16.30;
+Daylighting:ReferencePoint,P4_R3,P4,41.70,25.80,16.30;
+Daylighting:Controls,P4_DL,P4,SplitFlux,On,Continuous,0.3,0.2,,1.0,P4_R0,0,,,P4_R0,0.1,300,P4_R1,0.1,300,P4_R2,0.1,300,P4_R3,0.1,300;
+InternalMass,P4_M,CMass,P4,,2125.8;
+People,P4_P,P4,Occ,People/Area,,0.054495634769153756,,0.3,,Act;
+Lights,P4_L,P4,Lit,Watts/Area,,7.076587612489229,,0,0.42,0.18,1,General;
+ElectricEquipment,P4_E,P4,Eqp,Watts/Area,,1.4761122472972967,,0,0.3,0;
+ZoneControl:Thermostat,P4_T,P4,CtlT,ThermostatSetpoint:DualSetpoint,Dual;
+ZoneHVAC:EquipmentConnections,P4,P4_EL,P4_In,,P4_Node,P4_Ret;
+ZoneHVAC:EquipmentList,P4_EL,SequentialLoad,ZoneHVAC:IdealLoadsAirSystem,P4_IL,1,1,,;
+NodeList,P4_In,P4_Sup;
+ZoneHVAC:IdealLoadsAirSystem,P4_IL,,P4_Sup,,,50,13,0.015,0.008,NoLimit,,,NoLimit,,,,,ConstantSensibleHeatRatio,0.75,None,OA,,None,NoEconomizer,None,0,0;
+Zone,Techo,0,0,0,0,1,1,0.8000000000000007,2024.2,2530.26;
+BuildingSurface:Detailed,Techo_W0,Wall,CRoof,Techo,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,19.800,
+  -3.300,0.300,19.000,
+  47.700,0.300,19.000,
+  47.700,0.300,19.800;
+BuildingSurface:Detailed,Techo_W1,Wall,CRoof,Techo,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,0.300,19.800,
+  47.700,0.300,19.000,
+  47.700,51.300,19.000,
+  47.700,51.300,19.800;
+BuildingSurface:Detailed,Techo_W2,Wall,CRoof,Techo,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  47.700,51.300,19.800,
+  47.700,51.300,19.000,
+  -3.300,51.300,19.000,
+  -3.300,51.300,19.800;
+BuildingSurface:Detailed,Techo_W3,Wall,CRoof,Techo,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,51.300,19.800,
+  -3.300,51.300,19.000,
+  -3.300,0.300,19.000,
+  -3.300,0.300,19.800;
+BuildingSurface:Detailed,Techo_F,Floor,CSlab,Techo,,Surface,P4_C,NoSun,NoWind,autocalculate,4,
+  -3.300,51.300,19.000,
+  47.700,51.300,19.000,
+  47.700,0.300,19.000,
+  -3.300,0.300,19.000;
+BuildingSurface:Detailed,Techo_R,Roof,CRoof,Techo,,Outdoors,,SunExposed,WindExposed,autocalculate,4,
+  -3.300,0.300,19.800,
+  47.700,0.300,19.800,
+  47.700,51.300,19.800,
+  -3.300,51.300,19.800;
+ZoneInfiltration:DesignFlowRate,Techo_I,Techo,On,AirChanges/Hour,,,,0.3486584791668386,1,0,0,0;
+Output:Variable,*,Zone Ideal Loads Zone Total Cooling Energy,Monthly;
+Output:Variable,*,Zone Lights Electricity Energy,Monthly;
+Output:Variable,*,Zone Electric Equipment Electricity Energy,Monthly;
+Output:Variable,*,Zone Operative Temperature,Hourly;
+Output:Variable,*,Site Outdoor Air Drybulb Temperature,Hourly;
+OutputControl:Table:Style,Comma;
+Site:GroundTemperature:BuildingSurface,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0;

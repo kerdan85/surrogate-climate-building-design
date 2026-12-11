@@ -6,11 +6,20 @@ from doe import CAL,S
 from crosstest import ep,CLS
 def job(a):
     c,lab,x,d,sc,y=a
-    p=dict(model.BASE,**CAL);p.update(d);r=model.run(p,ep(c,sc,y));return dict(city=c,lab=lab,sc=sc,year=y,x=x,**{k:d[k] for k in('wwr','setpoint','wall','lpd','orient','ach','glazing','hvac')},cool_load=r['cool_load'],light=r['light'],equip=r['equip'],discomfort=r['discomfort'],disc_hot=r['disc_hot'])
+    p=dict(model.BASE,**CAL);p.update(d);r=model.record(model.run(p,ep(c,sc,y)),d['hvac']);return dict(city=c,lab=lab,sc=sc,year=y,x=x,**{k:d[k] for k in('wwr','setpoint','wall','lpd','orient','ach','glazing','hvac')},**r)
 def tab(R):
-    d=pd.DataFrame(R);d['E']=[econ.elec(a,b,e,h) for a,b,e,h in zip(d.cool_load,d.light,d.equip,d.hvac)]
+    d=pd.DataFrame(R);d['E']=[econ.elec(econ.plant_el(h,a,g,f),b,e) for h,a,g,f,b,e in zip(d.hvac,d.E_ch,d.E_gs,d.E_fan,d.light,d.equip)]
     d['lcc']=[econ.lcc(econ.capex(w,wl,g,h,l),E,h) for w,wl,g,h,l,E in zip(d.wwr,d.wall,d.glazing,d.hvac,d.lpd,d.E)]
     d['co2']=econ.lcca(np.array([econ.embodied(a,b,c) for a,b,c in zip(d.wwr,d.wall,d.glazing)]),d.E);return d
+W=1.0  # weight on the relative excess over the thermal discomfort limit
+def ideal(d):
+    """Ideal point per climate: lowest LCC and lowest carbon among all EnergyPlus-verified compliant designs (any candidate),
+    so that regret is never negative. Falls back to all designs if none comply."""
+    out={}
+    for k,g in d.groupby('clim'):
+        f=g[g.discomfort<=LIMIT];f=f if len(f) else g;out[k]=(f.lcc.min(),f.co2.min())
+    return out
+def regret(d,best): return [0.5*(a/best[k][0]-1)+0.5*(b/best[k][1]-1) for a,b,k in zip(d.lcc,d.co2,d.clim)]
 def J(d):
     g=d[d.discomfort<=LIMIT];flag=len(g)==0
     if flag: g=d[d.discomfort<=d.discomfort.min()*1.05]
@@ -44,10 +53,9 @@ if __name__=='__main__':
         top=np.argsort(pen)[:8];J2=[(c,f'r{i}',U[i].tolist(),du.iloc[i].to_dict(),sc,y) for i in top for sc,y in CLS]
         with mp.Pool(2) as P: R2=P.map(job,J2,chunksize=2)
         T2=tab(R2);T2['clim']=T2.sc+'_'+T2.year.astype(str)
-        own=T[T.city==c];best={}
-        for cl in v['clims']:
-            s,_=J(own[own.lab==cl]);best[cl]=(s.lcc,s.co2)
-        T2['reg']=[0.5*(a/best[k][0]-1)+0.5*(b/best[k][1]-1) for a,b,k in zip(T2.lcc,T2.co2,T2.clim)]
-        g=T2.groupby('lab').agg(maxreg=('reg','max'),maxdis=('discomfort','max'));g['pen']=g.maxreg+np.clip(g.maxdis/LIMIT-1,0,None);bl=g.pen.idxmin()
+        best=ideal(pd.concat([T[T.city==c].assign(clim=lambda q:q.lab),T2]))
+        T2['reg']=regret(T2,best)
+        g=T2.groupby('lab').agg(maxreg=('reg','max'),maxdis=('discomfort','max'));g['pen']=g.maxreg+W*np.clip(g.maxdis/LIMIT-1,0,None);bl=g.pen.idxmin()
+        T2.drop(columns='x').assign(city=c).to_csv(S+f'/work/robust_shortlist_{c}.csv',index=False)
         out[c]=dict(clims=v['clims'],selected=sel,flags=flags,robust=T2[T2.lab==bl].x.iloc[0],robust_stats=g.loc[bl].to_dict());print(c,flags,g.loc[bl].round(3).to_dict(),flush=True)
     json.dump(out,open(S+'/work/opt_verified.json','w'))

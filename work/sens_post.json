@@ -1,0 +1,29 @@
+{
+ "scop_chiller": {
+  "median": 3.48565741817746,
+  "p10": 2.9164842766662664,
+  "p90": 3.7624898617185014
+ },
+ "plant_vs_const": {
+  "ratio_median": 1.8865786435865166,
+  "fan_share": 0.3025294448584811
+ },
+ "gshp": {
+  "n": 99,
+  "lcc_drift6_vs0": 0.1078004219582358,
+  "co2_drift6_vs0": 1.1319887516318348,
+  "gshp_beats_chiller_lcc_d6": 0.0,
+  "gshp_beats_chiller_co2_d6": 1.0
+ },
+ "limit": {
+  "117": 71,
+  "195": 39,
+  "390": 3
+ },
+ "mech_comfort": {
+  "n": 216,
+  "breach_en": 0,
+  "breach_adaptive": 0
+ },
+ "nv_hot_share": 0.5337472290205831
+}

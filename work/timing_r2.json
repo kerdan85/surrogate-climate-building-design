@@ -1,0 +1,10 @@
+{
+ "surrogate_pred_ms": 0.014697437833357677,
+ "surrogate_pred_objectives_ms": 0.030419709166646193,
+ "energyplus_s_mean": 5.55663948285359,
+ "energyplus_s_median": 5.451582551002502,
+ "energyplus_runs": 864,
+ "evaluations": 800640,
+ "core_days": 51.49152587444326,
+ "days_two_cores": 25.74576293722163
+}

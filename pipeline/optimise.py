@@ -9,22 +9,27 @@ from surrogate import X,Yi,CF
 M=pickle.load(open(S+'/work/models.pkl','rb'));CL=pickle.load(open(S+'/work/clim.pkl','rb'))
 doe=pd.read_csv(S+'/work/doe.csv');KL=(doe.light/doe.lpd).median();EQ=doe.equip.median();print('kL',KL,'EQ',EQ)
 WALL=['none','code','sota'];GLZ=['single','double','triple'];HV=['chiller','gshp','nv']
-LO=np.array([20,22,3,0,0.1,0,0,0],float);HI=np.array([90,26,8,360,1.5,2.999,2.999,2.999],float)
+LO=np.array([20,22,3,0,0.1,0,0,0],float)  # wwr, setpoint, lpd, orient, ach, wall, glazing, hvac
+HI=np.array([90,26,8,360,1.5,2.999,2.999,2.999],float)
 LIMIT=195.0  # 5% of about 3,900 occupied hours
 def decode(x):
     return pd.DataFrame(dict(wwr=x[:,0],setpoint=x[:,1],lpd=x[:,2],orient=x[:,3],ach=x[:,4],wall=[WALL[int(i)] for i in x[:,5]],glazing=[GLZ[int(i)] for i in x[:,6]],hvac=[HV[int(i)] for i in x[:,7]]))
 def pred(df,clim):
     c,sc,y=clim;d=df.copy();d['city'],d['sc'],d['year']=c,sc,y
-    cool=np.zeros(len(d));dis=np.zeros(len(d));li=np.zeros(len(d))
+    cool=np.zeros(len(d));dis=np.zeros(len(d));li=np.zeros(len(d));pl=np.zeros(len(d))
     for mode,mask in (('mech',d.hvac!='nv'),('nv',d.hvac=='nv')):
         if mask.sum()==0: continue
         XX=X(d[mask],CL);yy=np.mean([m.predict(XX) for m in M[mode]['ens']],0);o=Yi(yy,mode)
-        if mode=='mech': cool[mask]=o[:,0];dis[mask]=o[:,1]
+        if mode=='mech':
+            cool[mask]=o[:,0];dis[mask]=o[:,1];hv=d.hvac[mask].values
+            pl[mask]=np.where(hv=='chiller',o[:,3],o[:,4])+o[:,5]
         else: dis[mask]=o[:,0]
         li[mask]=o[:,2]
-    return cool,dis,li
-def objectives(df,cool,light,ef=econ.EF,r=econ.DISC,t=econ.TARIFF):
-    E=np.array([econ.elec(cool[i],light[i],EQ,df.hvac.iloc[i]) for i in range(len(df))])
+    pred.cool=cool
+    return pl,dis,li
+def objectives(df,pl,light,ef=econ.EF,r=econ.DISC,t=econ.TARIFF):
+    """pl: annual plant electricity (kWh, chiller or GSHP plant plus fans; zero for natural ventilation)."""
+    E=np.asarray(light)+EQ+np.asarray(pl)
     cx=np.array([econ.capex(a,b,c,h,l) for a,b,c,h,l in zip(df.wwr,df.wall,df.glazing,df.hvac,df.lpd)])
     emb=np.array([econ.embodied(a,b,c) for a,b,c in zip(df.wwr,df.wall,df.glazing)])
     lc=np.array([econ.lcc(cx[i],E[i],df.hvac.iloc[i],r,t) for i in range(len(df))]);ca=econ.lcca(emb,E,ef)
